@@ -18,7 +18,7 @@ class Game {
     class SDL_Window* Window;
     class SDL_Renderer* Renderma;
 
-    std::shared_ptr<class ryvec2> ballPos, paddlePos;
+    std::shared_ptr<class ryvec2> ballPos, paddlePos, ballVel;
     int paddleDir;
 
     bool isRunning;

@@ -48,7 +48,7 @@ TicksMinecraft{}, paddleDir{} {
 
     ballPos = std::make_shared<ryvec2>(WINDOW_W/2, WINDOW_H/2);
     paddlePos = std::make_shared<ryvec2>(thickness, WINDOW_H/2);
-
+    ballVel = std::make_shared<ryvec2>(-200.0f, 235.0f);
 
 
 
@@ -108,17 +108,19 @@ void Game::UpdateGame() {
     const unsigned long timeout = TicksMinecraft + 16;
     while(SDL_GetTicks64() < timeout);
 
-    float deltaTimepo{(SDL_GetTicks64() - TicksMinecraft) / 1000.f};
-    if(deltaTimepo > 0.05f) deltaTimepo = 0.05f;
+    float deltaTiempo{(SDL_GetTicks64() - TicksMinecraft) / 1000.f};
+    if(deltaTiempo > 0.05f) deltaTiempo = 0.05f;
 
     if(paddleDir){
-        paddlePos->y += paddleDir * 300.f * deltaTimepo;
+        paddlePos->y += paddleDir * 300.f * deltaTiempo;
 
         if(paddlePos->y < (paddleH/2) + thickness) paddlePos->y = (paddleH/2) + thickness;
         if(paddlePos->y > (WINDOW_H - paddleH/2) - thickness) paddlePos->y = (WINDOW_H - paddleH/2) - thickness;
 
     }
 
+    ballPos->x += ballVel->x * deltaTiempo;
+    ballPos->y += ballVel->y * deltaTiempo;
 
     TicksMinecraft = SDL_GetTicks64();
 }
