@@ -8,6 +8,9 @@
 
 class Game {
 
+    int WINDOW_H;
+    int WINDOW_W;
+
     void ProcessInput();
     void UpdateGame();
     void GenerateOutput();

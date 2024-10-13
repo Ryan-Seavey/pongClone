@@ -5,7 +5,11 @@
 #include "Game.hpp"
 #include <SDL2/SDL.h>
 
-Game::Game() : initializationSuccessful{true}, isRunning{} {
+#define WHITE 255,255,255,255
+
+Game::Game()
+: initializationSuccessful{true}, isRunning{},
+WINDOW_H{255}, WINDOW_W{400} {
     //go to the theatre
     int sdlResult = SDL_Init(SDL_INIT_VIDEO);
     if(sdlResult){
@@ -24,6 +28,8 @@ Game::Game() : initializationSuccessful{true}, isRunning{} {
     if(not Window){
         SDL_Log("O captain! My captain, the Window ship hath not even left port! %s", SDL_GetError());
         initializationSuccessful = false;
+    } else {
+        SDL_GetWindowSize(Window, &WINDOW_W, &WINDOW_H);
     }
     //Turn on the lights
     Renderma = SDL_CreateRenderer(
@@ -100,8 +106,21 @@ void Game::GenerateOutput() {
             255 //A
             );
     SDL_RenderClear(Renderma);
+    SDL_SetRenderDrawColor(Renderma, WHITE);
+    int thickness = 30;
+    SDL_Rect ceiling{
+        0, 0,
+        WINDOW_W, thickness};
+    SDL_Rect floor{
+            0, WINDOW_H - thickness,
+            WINDOW_W, thickness};
+    SDL_Rect rwall{
+            WINDOW_W - thickness, 0,
+            thickness, WINDOW_H};
+    SDL_RenderFillRect(Renderma, &ceiling);
+    SDL_RenderFillRect(Renderma, &floor);
+    SDL_RenderFillRect(Renderma, &rwall);
 
-    //TODO ... draw everything...
 
     SDL_RenderPresent(Renderma);
 }
