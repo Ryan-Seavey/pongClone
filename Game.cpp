@@ -8,6 +8,7 @@
 
 #define WHITE 255,255,255,255
 #define thickness 30
+#define paddleH 100
 
 Game::Game()
 : initializationSuccessful{true}, isRunning{},
@@ -113,8 +114,8 @@ void Game::UpdateGame() {
     if(paddleDir){
         paddlePos->y += paddleDir * 300.f * deltaTimepo;
 
-        if(paddlePos->y < (thickness*4/2) + thickness) paddlePos->y = (thickness*4/2) + thickness;
-        if(paddlePos->y > (WINDOW_H - thickness*4/2) - thickness) paddlePos->y = (WINDOW_H - thickness*4/2) - thickness;
+        if(paddlePos->y < (paddleH/2) + thickness) paddlePos->y = (paddleH/2) + thickness;
+        if(paddlePos->y > (WINDOW_H - paddleH/2) - thickness) paddlePos->y = (WINDOW_H - paddleH/2) - thickness;
 
     }
 
@@ -154,9 +155,9 @@ void Game::GenerateOutput() {
             );
     SDL_Rect paddle(
             static_cast<int>(paddlePos->x - thickness/2.0f),
-            static_cast<int>(paddlePos->y - thickness/2.0f),
+            static_cast<int>(paddlePos->y - paddleH/2.0f),
             thickness,
-            thickness * 4
+            paddleH
     );
     SDL_RenderFillRect(Renderma, &ball);
     SDL_RenderFillRect(Renderma, &paddle);
