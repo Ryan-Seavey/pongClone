@@ -6,7 +6,7 @@
 //don't ya know?
 int main() {
     Game game;
-    if(game.Initialize()) game.RunLoop();
+    if(game.isInitialized()) game.RunLoop();
     game.Shutdown();
     return EXIT_SUCCESS;
 }

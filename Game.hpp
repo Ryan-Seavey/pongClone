@@ -13,13 +13,15 @@ class Game {
     void GenerateOutput();
 
     class SDL_Window* Window;
+    class SDL_Renderer* Renderma;
 
     bool isRunning;
+    bool initializationSuccessful;
 
 public:
-    Game() : Window{nullptr}, isRunning{true} {}
+    Game();
 
-    bool Initialize();
+    bool isInitialized() const;
 
     void RunLoop();
 
