@@ -8,7 +8,7 @@
 
 #define WHITE 255,255,255,255
 #define thickness 30
-#define paddleH 100
+#define paddleH 250
 
 Game::Game()
 : initializationSuccessful{true}, isRunning{},
@@ -122,6 +122,15 @@ void Game::UpdateGame() {
     ballPos->x += ballVel->x * deltaTiempo;
     ballPos->y += ballVel->y * deltaTiempo;
 
+    //Collision detection
+    if((ballPos->y <= thickness && ballVel->y < 0.f) || (ballPos->y >= WINDOW_H - thickness && ballVel-> y > 0.f)) ballVel->y *= -1;
+    float diff = std::abs(ballPos->y - paddlePos->y);
+    if(
+            (ballPos-> x <= paddlePos->x + thickness &&
+            diff <= paddleH /2.0f) ||
+            ballPos-> x >= WINDOW_W-thickness
+            )
+        ballVel->x *= -1.f;
     TicksMinecraft = SDL_GetTicks64();
 }
 
