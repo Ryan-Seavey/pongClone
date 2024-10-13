@@ -125,6 +125,7 @@ void Game::UpdateGame() {
     //Collision detection
     if((ballPos->y <= thickness && ballVel->y < 0.f) || (ballPos->y >= WINDOW_H - thickness && ballVel-> y > 0.f)) ballVel->y *= -1;
     float diff = std::abs(ballPos->y - paddlePos->y);
+    if(ballPos -> x < - thickness) ResetBall();
     if(
             (ballPos-> x <= paddlePos->x + thickness &&
             diff <= paddleH /2.0f) ||
@@ -176,4 +177,11 @@ void Game::GenerateOutput() {
 
 
     SDL_RenderPresent(Renderma);
+}
+
+void Game::ResetBall() {
+    ballPos->x = WINDOW_W/2;
+    ballPos->y = WINDOW_H/2;
+    ballVel->x = -200.0f;
+    ballVel->y = 235.0f;
 }

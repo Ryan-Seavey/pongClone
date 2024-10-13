@@ -14,6 +14,7 @@ class Game {
     void ProcessInput();
     void UpdateGame();
     void GenerateOutput();
+    void ResetBall();
 
     class SDL_Window* Window;
     class SDL_Renderer* Renderma;
