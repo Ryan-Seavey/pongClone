@@ -17,9 +17,9 @@ bool Game::Initialize() {
             "Choose your destiny.",
             100,
             100,
-            1024,
-            768,
-            0
+            400,
+            225,
+            SDL_WINDOW_FULLSCREEN_DESKTOP
             );
     if(not Window){
         SDL_Log("O captain! My captain, the Window ship hath not even left port! %s", SDL_GetError());
@@ -56,6 +56,21 @@ void Game::Shutdown() {
 }
 
 void Game::ProcessInput() {
+    SDL_Event evento;
+
+    while(SDL_PollEvent(&evento)){
+        switch (evento.type){
+            case SDL_QUIT:
+                isRunning = false;
+                break;
+        }
+    }
+    const Uint8 * state = SDL_GetKeyboardState(nullptr);
+
+    if(state[SDL_SCANCODE_ESCAPE]){
+        isRunning = false;
+    }
+
 
 }
 
