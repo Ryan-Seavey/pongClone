@@ -92,5 +92,16 @@ void Game::UpdateGame() {
 }
 
 void Game::GenerateOutput() {
+    SDL_SetRenderDrawColor(
+            Renderma,
+            '!',      //R
+            155,  //G
+            'a', //B
+            255 //A
+            );
+    SDL_RenderClear(Renderma);
 
+    //TODO ... draw everything...
+
+    SDL_RenderPresent(Renderma);
 }
