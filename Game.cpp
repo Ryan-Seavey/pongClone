@@ -11,7 +11,8 @@
 
 Game::Game()
 : initializationSuccessful{true}, isRunning{},
-WINDOW_H{255}, WINDOW_W{400} {
+WINDOW_H{255}, WINDOW_W{400},
+TicksMinecraft{}, paddleDir{} {
     //go to the theatre
     int sdlResult = SDL_Init(SDL_INIT_VIDEO);
     if(sdlResult){
@@ -92,11 +93,33 @@ void Game::ProcessInput() {
         isRunning = false;
     }
 
+    paddleDir = 0;
+    if(state[SDL_SCANCODE_W]){
+        paddleDir = - 1;
+    }
+    if(state[SDL_SCANCODE_S]){
+        paddleDir = 1;
+    }
 
 }
 
 void Game::UpdateGame() {
+    const unsigned long timeout = TicksMinecraft + 16;
+    while(SDL_GetTicks64() < timeout);
 
+    float deltaTimepo{(SDL_GetTicks64() - TicksMinecraft) / 1000.f};
+    if(deltaTimepo > 0.05f) deltaTimepo = 0.05f;
+
+    if(paddleDir){
+        paddlePos->y += paddleDir * 300.f * deltaTimepo;
+
+        if(paddlePos->y < (thickness*4/2) + thickness) paddlePos->y = (thickness*4/2) + thickness;
+        if(paddlePos->y > (WINDOW_H - thickness*4/2) - thickness) paddlePos->y = (WINDOW_H - thickness*4/2) - thickness;
+
+    }
+
+
+    TicksMinecraft = SDL_GetTicks64();
 }
 
 void Game::GenerateOutput() {

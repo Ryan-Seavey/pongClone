@@ -19,9 +19,11 @@ class Game {
     class SDL_Renderer* Renderma;
 
     std::shared_ptr<class ryvec2> ballPos, paddlePos;
+    int paddleDir;
 
     bool isRunning;
     bool initializationSuccessful;
+    unsigned long TicksMinecraft;
 
 public:
     Game();
