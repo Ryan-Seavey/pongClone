@@ -3,4 +3,11 @@ project(MortalKombatR)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(MortalKombatR main.cpp)
+find_package(SDL2 REQUIRED CONFIG REQUIRED COMPONENTS SDL3-shared)
+
+
+add_executable(MortalKombatR main.cpp
+        Game.cpp
+        Game.hpp)
+
+target_link_libraries(MortalKombatR PRIVATE SDL2::SDL2)
