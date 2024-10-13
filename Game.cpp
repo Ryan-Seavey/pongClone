@@ -3,9 +3,11 @@
 //
 
 #include "Game.hpp"
+#include "ryvec2.hpp"
 #include <SDL2/SDL.h>
 
 #define WHITE 255,255,255,255
+#define thickness 30
 
 Game::Game()
 : initializationSuccessful{true}, isRunning{},
@@ -42,8 +44,8 @@ WINDOW_H{255}, WINDOW_W{400} {
         initializationSuccessful = false;
     }
 
-
-
+    ballPos = std::make_shared<ryvec2>(WINDOW_W/2, WINDOW_H/2);
+    paddlePos = std::make_shared<ryvec2>(thickness, WINDOW_H/2);
 
 
 
@@ -106,8 +108,8 @@ void Game::GenerateOutput() {
             255 //A
             );
     SDL_RenderClear(Renderma);
+
     SDL_SetRenderDrawColor(Renderma, WHITE);
-    int thickness = 30;
     SDL_Rect ceiling{
         0, 0,
         WINDOW_W, thickness};
@@ -120,6 +122,22 @@ void Game::GenerateOutput() {
     SDL_RenderFillRect(Renderma, &ceiling);
     SDL_RenderFillRect(Renderma, &floor);
     SDL_RenderFillRect(Renderma, &rwall);
+
+    SDL_Rect ball(
+            static_cast<int>(ballPos->x - thickness/2.0f),
+            static_cast<int>(ballPos->y - thickness/2.0f),
+            thickness,
+            thickness
+            );
+    SDL_Rect paddle(
+            static_cast<int>(paddlePos->x - thickness/2.0f),
+            static_cast<int>(paddlePos->y - thickness/2.0f),
+            thickness,
+            thickness * 4
+    );
+    SDL_RenderFillRect(Renderma, &ball);
+    SDL_RenderFillRect(Renderma, &paddle);
+
 
 
     SDL_RenderPresent(Renderma);
