@@ -3,7 +3,8 @@ project(MortalKombatR)
 
 set(CMAKE_CXX_STANDARD 20)
 
-find_package(SDL2 REQUIRED CONFIG REQUIRED COMPONENTS SDL3-shared)
+find_package(SDL2 REQUIRED)
+include_directories(${SDL2_INCLUDE_DIRS})
 
 
 add_executable(MortalKombatR main.cpp
@@ -15,4 +16,4 @@ add_executable(MortalKombatR main.cpp
         proletariat.cpp
         proletariat.hpp)
 
-target_link_libraries(MortalKombatR PRIVATE SDL2::SDL2)
+target_link_libraries(MortalKombatR PRIVATE ${SDL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES})

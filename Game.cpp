@@ -6,6 +6,7 @@
 #include "ryvec2.hpp"
 #include "ryActor.hpp"
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 #include <algorithm>
 
 #define WHITE 255,255,255,255
@@ -47,6 +48,8 @@ TicksMinecraft{}, paddleDir{} {
         SDL_Log("O captain! My captain, the renderer initializes not! %s", SDL_GetError());
         initializationSuccessful = false;
     }
+
+    IMG_Init(IMG_INIT_PNG);
 
     ballPos = std::make_shared<ryvec2>(WINDOW_W/2, WINDOW_H/2);
     paddlePos = std::make_shared<ryvec2>(thickness, WINDOW_H/2);
