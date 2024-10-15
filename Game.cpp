@@ -4,7 +4,9 @@
 
 #include "Game.hpp"
 #include "ryvec2.hpp"
+#include "ryActor.hpp"
 #include <SDL2/SDL.h>
+#include <algorithm>
 
 #define WHITE 255,255,255,255
 #define thickness 30
@@ -111,6 +113,21 @@ void Game::UpdateGame() {
     float deltaTiempo{(SDL_GetTicks64() - TicksMinecraft) / 1000.f};
     if(deltaTiempo > 0.05f) deltaTiempo = 0.05f;
 
+    isUpdatingActors = true;
+    for(const auto& actor : workers){
+        actor->update(deltaTiempo);
+    }
+    isUpdatingActors = false;
+
+    for(auto& pending : freeAgents){
+        workers.push_back(std::move(pending));
+    }
+    freeAgents.clear();
+
+    erase_if(workers, [](const std::shared_ptr<ryActor>& f){
+        return f->getState() == ryActor::Dead;
+    });
+
     if(paddleDir){
         paddlePos->y += paddleDir * 300.f * deltaTiempo;
 
@@ -132,6 +149,9 @@ void Game::UpdateGame() {
             ballPos-> x >= WINDOW_W-thickness
             )
         ballVel->x *= -1.f;
+
+
+
     TicksMinecraft = SDL_GetTicks64();
 }
 
@@ -184,4 +204,12 @@ void Game::ResetBall() {
     ballPos->y = WINDOW_H/2;
     ballVel->x = -200.0f;
     ballVel->y = 235.0f;
+}
+
+void Game::AddActor(std::shared_ptr<ryActor>&& a) {
+    if (isUpdatingActors) {
+        freeAgents.push_back(std::move(a));
+    } else {
+        workers.push_back(std::move(a));
+    }
 }

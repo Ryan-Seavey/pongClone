@@ -5,6 +5,7 @@
 #ifndef MORTALKOMBATR_GAME_HPP
 #define MORTALKOMBATR_GAME_HPP
 #include <memory>
+#include <vector>
 
 class Game {
 
@@ -23,8 +24,11 @@ class Game {
     int paddleDir;
 
     bool isRunning;
+    bool isUpdatingActors;
     bool initializationSuccessful;
     unsigned long TicksMinecraft;
+
+    std::vector<std::shared_ptr<class ryActor>> workers, freeAgents;
 
 public:
     Game();
@@ -35,7 +39,9 @@ public:
 
     void Shutdown();
 
+    void AddActor(std::shared_ptr<ryActor>&&);
 
+    void removeActor(std::shared_ptr<ryActor>);
 };
 
 
