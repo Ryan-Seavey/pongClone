@@ -1,0 +1,45 @@
+//
+// Created by ryanseavey on 10/13/24.
+//
+
+#ifndef MORTALKOMBATR_RYACTOR_HPP
+#define MORTALKOMBATR_RYACTOR_HPP
+#include <memory>
+#include <vector>
+#include "ryvec2.hpp"
+
+class ryActor {
+public:
+    enum State{
+        Active,
+        Paused,
+        Dead
+    };
+
+    ryActor(class std::weak_ptr<class Game>);
+    virtual ~ryActor();
+
+    void update(float dT);
+
+    void updateComponents(float dT);
+
+    virtual void updateActor(float dT);
+
+    void addComponent(std::shared_ptr<class proletariat>);
+    void removeComponent(std::shared_ptr<proletariat>);
+
+    State getState() const{ return myState; }
+
+private:
+    State myState;
+
+    ryvec2 position;
+    float scale;
+    float radRotation;
+
+    std::weak_ptr<Game> boss;
+    std::vector<std::shared_ptr<proletariat>> components;
+};
+
+
+#endif //MORTALKOMBATR_RYACTOR_HPP
