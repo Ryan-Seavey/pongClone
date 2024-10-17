@@ -6,4 +6,12 @@
 
 void animated::update(float dT) {
     proletariat::update(dT);
+
+    if(not animationFrames.empty()){
+        currentFrame += FPS * dT;
+    } else return;
+    size_t animSize = animationFrames.size();
+    while(currentFrame >= animSize){
+        currentFrame -= animSize;
+    }
 }
