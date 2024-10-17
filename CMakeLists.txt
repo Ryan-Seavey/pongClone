@@ -20,6 +20,8 @@ add_executable(MortalKombatR main.cpp
         src/rysprite.cpp
         include/rysprite.hpp
         src/animated.cpp
-        include/animated.hpp)
+        include/animated.hpp
+        src/bourgeoisieBackground.cpp
+        include/bourgeoisieBackground.hpp)
 
 target_link_libraries(MortalKombatR ${SDqL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES})
