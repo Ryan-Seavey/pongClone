@@ -21,7 +21,7 @@ public:
     void setFPS(float fps) { FPS = fps; }
 
 private:
-    std::vector<up<SDL_Texture>> animationFrames;
+    std::vector<SDL_Texture*> animationFrames;
     float currentFrame;
     float FPS;
 };
