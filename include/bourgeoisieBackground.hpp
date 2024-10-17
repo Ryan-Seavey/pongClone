@@ -18,6 +18,8 @@ public:
 
     void Draw(struct SDL_Renderer *renderer) override;
 
+    void setBGTextures(const std::vector<struct BGTexture>&);
+
     void setScreenSize(const ryvec2 &screenSize) {
         bourgeoisieBackground::screenSize = screenSize;
     }
@@ -30,7 +32,7 @@ public:
         bourgeoisieBackground::scrollSpeed = scrollSpeed;
     }
 
-public:
+private:
     struct BGTexture{
         SDL_Texture * myTexture;
         ryvec2 offset;
