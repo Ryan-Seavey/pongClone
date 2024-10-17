@@ -10,7 +10,7 @@
 
 class rysprite : public proletariat {
 public:
-    rysprite(sp<ryActor> owner,  int dO = 100);
+    rysprite(PRO_DEFAULT_ARGS);
     ~rysprite() = default;
 
     virtual void Draw(struct SDL_Renderer* renderer);

@@ -8,10 +8,11 @@
 template <class T> using sp = std::shared_ptr<T>;
 template <class T> using wp = std::weak_ptr<T>;
 template <class T> using up = std::unique_ptr<T>;
+#define PRO_DEFAULT_ARGS class std::weak_ptr<class ryActor> owner, int uO = 100
 
 class proletariat {
 public:
-    proletariat(class std::weak_ptr<class ryActor> owner, int uO = 100);
+    proletariat(PRO_DEFAULT_ARGS);
 
     virtual ~proletariat() = default;
 
