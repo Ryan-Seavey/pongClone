@@ -13,7 +13,7 @@ class proletariat {
 public:
     proletariat(class std::weak_ptr<class ryActor> owner, int uO = 100);
 
-    virtual ~proletariat();
+    virtual ~proletariat() = default;
 
     virtual void update(float dT);
     int getUpdateOrder() const { return updateOrder; }

@@ -5,7 +5,10 @@
 #ifndef MORTALKOMBATR_GAME_HPP
 #define MORTALKOMBATR_GAME_HPP
 #include <memory>
-#include <vector>
+#include <deque>
+template <class T> using sp = std::shared_ptr<T>;
+template <class T> using wp = std::weak_ptr<T>;
+template <class T> using up = std::unique_ptr<T>;
 
 class Game {
 
@@ -28,7 +31,8 @@ class Game {
     bool initializationSuccessful;
     unsigned long TicksMinecraft;
 
-    std::vector<std::shared_ptr<class ryActor>> workers, freeAgents;
+    std::deque<std::shared_ptr<class ryActor>> workers, freeAgents;
+    std::deque<sp<class rysprite>> pictures;
 
 public:
     Game();
@@ -42,6 +46,8 @@ public:
     void AddActor(std::shared_ptr<ryActor>&&);
 
     void removeActor(std::shared_ptr<ryActor>);
+
+    void AddSprite(const sp<class rysprite>&);
 };
 
 

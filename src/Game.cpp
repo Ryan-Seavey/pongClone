@@ -5,6 +5,7 @@
 #include "../include/Game.hpp"
 #include "../include/ryvec2.hpp"
 #include "../include/ryActor.hpp"
+#include "../include/rysprite.hpp"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <algorithm>
@@ -215,4 +216,10 @@ void Game::AddActor(std::shared_ptr<ryActor>&& a) {
     } else {
         workers.push_back(std::move(a));
     }
+}
+
+void Game::AddSprite(const sp<rysprite>& ptr) {
+        auto iter = pictures.rbegin();
+        for(; iter != pictures.rend() && ptr->getDrawOrder() < (*iter)->getDrawOrder(); ++iter);
+        pictures.insert(iter.base(), ptr);
 }

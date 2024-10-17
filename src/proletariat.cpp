@@ -3,3 +3,7 @@
 //
 
 #include "../include/proletariat.hpp"
+
+void proletariat::update(float dT) {
+
+}

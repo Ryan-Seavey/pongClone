@@ -29,6 +29,10 @@ public:
     void removeComponent(std::shared_ptr<proletariat>);
 
     State getState() const{ return myState; }
+    ryvec2 getPos() const { return position; }
+    float getScale() const { return scale; }
+    float getRotation() const { return radRotation; }
+    float getRotationDeg() const { return radRotation toDeg; }
 
 private:
     State myState;

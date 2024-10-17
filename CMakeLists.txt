@@ -8,6 +8,7 @@ pkg_check_modules(SDL2 REQUIRED sdl2)
 pkg_check_modules(SDL2_IMAGE REQUIRED SDL2_image)
 include_directories(${SDL2_INCLUDE_DIRS} ${SDL2_IMAGE_INCLUDE_DIRS})
 
+add_compile_definitions(toDeg=*180.0/3.14159265358979323846)
 add_executable(MortalKombatR main.cpp
         src/Game.cpp
         include/Game.hpp
@@ -17,6 +18,8 @@ add_executable(MortalKombatR main.cpp
         src/proletariat.cpp
         include/proletariat.hpp
         src/rysprite.cpp
-        include/rysprite.hpp)
+        include/rysprite.hpp
+        src/animated.cpp
+        include/animated.hpp)
 
 target_link_libraries(MortalKombatR ${SDqL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES})
