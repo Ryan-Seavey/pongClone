@@ -5,6 +5,9 @@
 #ifndef MORTALKOMBATR_PROLETARIAT_HPP
 #define MORTALKOMBATR_PROLETARIAT_HPP
 #include <memory>
+template <class T> using sp = std::shared_ptr<T>;
+template <class T> using wp = std::weak_ptr<T>;
+template <class T> using up = std::unique_ptr<T>;
 
 class proletariat {
 public:

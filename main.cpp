@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Game.hpp"
+#include "include/Game.hpp"
 
 //Y'know if y'think aboot it,
 //main really just purely is the entry point into this whole debacle,

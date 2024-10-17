@@ -2,9 +2,9 @@
 // Created by ryanseavey on 10/12/24.
 //
 
-#include "Game.hpp"
-#include "ryvec2.hpp"
-#include "ryActor.hpp"
+#include "../include/Game.hpp"
+#include "../include/ryvec2.hpp"
+#include "../include/ryActor.hpp"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <algorithm>
@@ -16,7 +16,7 @@
 Game::Game()
 : initializationSuccessful{true}, isRunning{},
 WINDOW_H{255}, WINDOW_W{400},
-TicksMinecraft{}, paddleDir{} {
+TicksMinecraft{}, paddleDir{}, isUpdatingActors{} {
     //go to the theatre
     int sdlResult = SDL_Init(SDL_INIT_VIDEO);
     if(sdlResult){
