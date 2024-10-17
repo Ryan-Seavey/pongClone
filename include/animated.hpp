@@ -6,8 +6,24 @@
 #define MORTALKOMBATR_ANIMATED_HPP
 
 
-class animated {
+#include "rysprite.hpp"
+#include <vector>
+class animated : public rysprite {
+public:
+    animated(PRO_DEFAULT_ARGS);
 
+    ~animated() override = default;
+
+    void update(float dT) override;
+
+    void setAnimTextures(const std::vector<up<SDL_Texture>>& txtr);
+    float getFPS() const { return FPS; }
+    void setFPS(float fps) { FPS = fps; }
+
+private:
+    std::vector<up<SDL_Texture>> animationFrames;
+    float currentFrame;
+    float FPS;
 };
 
 

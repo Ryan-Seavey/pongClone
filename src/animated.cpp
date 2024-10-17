@@ -3,3 +3,7 @@
 //
 
 #include "../include/animated.hpp"
+
+void animated::update(float dT) {
+    proletariat::update(dT);
+}
