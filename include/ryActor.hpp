@@ -8,7 +8,7 @@
 #include <vector>
 #include "ryvec2.hpp"
 
-class ryActor {
+class ryActor : public std::enable_shared_from_this<ryActor> {
 public:
     enum State{
         Active,
@@ -16,7 +16,7 @@ public:
         Dead
     };
 
-    ryActor(class std::weak_ptr<class Game>);
+    ryActor(std::weak_ptr<class Game>);
     virtual ~ryActor();
 
     void update(float dT);

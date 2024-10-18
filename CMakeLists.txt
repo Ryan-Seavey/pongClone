@@ -22,6 +22,8 @@ add_executable(MortalKombatR main.cpp
         src/animated.cpp
         include/animated.hpp
         src/bourgeoisieBackground.cpp
-        include/bourgeoisieBackground.hpp)
+        include/bourgeoisieBackground.hpp
+        src/ship.cpp
+        include/ship.hpp)
 
 target_link_libraries(MortalKombatR ${SDqL2_LIBRARIES} ${SDL2_IMAGE_LIBRARIES})

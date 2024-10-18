@@ -2,6 +2,8 @@
 // Created by ryanseavey on 10/17/24.
 //
 
+#include <utility>
+
 #include "../include/animated.hpp"
 
 void animated::update(float dT) {
@@ -14,4 +16,8 @@ void animated::update(float dT) {
     while(currentFrame >= animSize){
         currentFrame -= animSize;
     }
+}
+
+animated::animated(std::weak_ptr<ryActor> owner, int uO) : rysprite(std::move(owner), uO) {
+
 }
