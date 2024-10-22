@@ -123,7 +123,7 @@ void Game::UpdateGame() {
     ballPos->y += ballVel->y * deltaTiempo;
 
     //Collision detection
-    if((ballPos->y <= thickness && ballVel->y < 0.f) || (ballPos->y >= WINDOW_H - thickness && ballVel-> y > 0.f)) ballVel->y *= -1;
+    if((ballPos->y <= thickness && ballVel->y < 0.f) || (ballPos->y >= WINDOW_H - thickness && ballVel-> y > 0.f)) ballVel->y *= -1.f;
     float diff = std::abs(ballPos->y - paddlePos->y);
     if(ballPos -> x < - thickness) ResetBall();
     if(
@@ -131,7 +131,7 @@ void Game::UpdateGame() {
             diff <= paddleH /2.0f) ||
             ballPos-> x >= WINDOW_W-thickness
             )
-        ballVel->x *= -1.f;
+        ballVel->x *= -1.5f;
     TicksMinecraft = SDL_GetTicks64();
 }
 
