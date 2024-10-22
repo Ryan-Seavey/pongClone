@@ -16,8 +16,8 @@ public:
         Dead
     };
 
-    ryActor(std::weak_ptr<class Game>);
-    virtual ~ryActor();
+    ryActor(std::weak_ptr<class Game> chief) : boss{std::move(chief)} {} ;
+    virtual ~ryActor() = default;
 
     void update(float dT);
 
@@ -25,8 +25,8 @@ public:
 
     virtual void updateActor(float dT);
 
-    void addComponent(std::shared_ptr<class proletariat>);
-    void removeComponent(std::shared_ptr<proletariat>);
+    void addComponent(const std::shared_ptr<class proletariat>&);
+    void removeComponent(const std::shared_ptr<proletariat>&);
 
     State getState() const{ return myState; }
     ryvec2 getPos() const { return position; }

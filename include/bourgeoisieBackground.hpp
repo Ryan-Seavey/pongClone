@@ -11,14 +11,19 @@
 #include "ryvec2.hpp"
 
 class bourgeoisieBackground : public rysprite {
+    struct BGTexture{
+        SDL_Texture * myTexture;
+        ryvec2 offset;
+    };
 public:
+
     bourgeoisieBackground(PRO_DEFAULT_ARGS);
 
     void update(float dT) override;
 
     void Draw(struct SDL_Renderer *renderer) override;
 
-    void setBGTextures(const std::vector<struct BGTexture>&);
+    void setBGTextures(const std::vector<BGTexture>&);
 
     void setScreenSize(const ryvec2 &screenSize) {
         bourgeoisieBackground::screenSize = screenSize;
@@ -31,12 +36,7 @@ public:
     void setScrollSpeed(float scrollSpeed) {
         bourgeoisieBackground::scrollSpeed = scrollSpeed;
     }
-
 private:
-    struct BGTexture{
-        SDL_Texture * myTexture;
-        ryvec2 offset;
-    };
     std::vector<BGTexture> textures;
     ryvec2 screenSize;
     float scrollSpeed;

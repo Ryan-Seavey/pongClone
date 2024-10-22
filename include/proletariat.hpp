@@ -12,7 +12,7 @@ template <class T> using up = std::unique_ptr<T>;
 
 class proletariat {
 public:
-    proletariat(PRO_DEFAULT_ARGS);
+    proletariat(PRO_DEFAULT_ARGS) : Boss(std::move(owner)), updateOrder{uO} {};
 
     virtual ~proletariat() = default;
 

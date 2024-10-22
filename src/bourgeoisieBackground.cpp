@@ -18,7 +18,7 @@ void bourgeoisieBackground::Draw(struct SDL_Renderer *renderer) {
     rysprite::Draw(renderer);
 }
 
-void bourgeoisieBackground::setBGTextures(const std::vector<struct BGTexture> &) {
+void bourgeoisieBackground::setBGTextures(const std::vector<BGTexture> &) {
     unsigned count{};
     for(auto tex : textures){
         BGTexture temp;
