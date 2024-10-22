@@ -18,10 +18,11 @@ void bourgeoisieBackground::Draw(struct SDL_Renderer *renderer) {
     rysprite::Draw(renderer);
 }
 
-void bourgeoisieBackground::setBGTextures(const std::vector<BGTexture> &) {
+void bourgeoisieBackground::setBGTextures(const std::vector<SDL_Texture *> & x) {
     unsigned count{};
-    for(auto tex : textures){
+    for(auto tex : x){
         BGTexture temp;
+        temp.myTexture = tex;
         temp.offset.x = count * screenSize.x;
         temp.offset.y = 0;
         textures.emplace_back(temp);

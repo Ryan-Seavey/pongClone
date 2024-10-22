@@ -23,7 +23,7 @@ public:
 
     void Draw(struct SDL_Renderer *renderer) override;
 
-    void setBGTextures(const std::vector<BGTexture>&);
+    void setBGTextures(const std::vector<SDL_Texture *>&);
 
     void setScreenSize(const ryvec2 &screenSize) {
         bourgeoisieBackground::screenSize = screenSize;

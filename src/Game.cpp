@@ -6,6 +6,8 @@
 #include "../include/ryvec2.hpp"
 #include "../include/ryActor.hpp"
 #include "../include/rysprite.hpp"
+#include "../include/ship.hpp"
+#include "../include/bourgeoisieBackground.hpp"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <algorithm>
@@ -18,6 +20,12 @@ Game::Game()
 : initializationSuccessful{true}, isRunning{},
 WINDOW_H{255}, WINDOW_W{400},
 TicksMinecraft{}, paddleDir{}, isUpdatingActors{} {
+    SDLmaker3000();
+    GameMaker4000();
+
+}
+
+void Game::SDLmaker3000() noexcept {
     //go to the theatre
     int sdlResult = SDL_Init(SDL_INIT_VIDEO);
     if(sdlResult){
@@ -51,18 +59,20 @@ TicksMinecraft{}, paddleDir{}, isUpdatingActors{} {
     }
 
     IMG_Init(IMG_INIT_PNG);
+}
 
-    ballPos = std::make_shared<ryvec2>(WINDOW_W/2, WINDOW_H/2);
-    paddlePos = std::make_shared<ryvec2>(thickness, WINDOW_H/2);
-    ballVel = std::make_shared<ryvec2>(-200.0f, 235.0f);
+void Game::GameMaker4000() noexcept {
+    rocket = std::make_shared<ship>(shared_from_this());
+    rocket->getPos() = {200.f, 384.f};
+    rocket->getScale() = 1.5f;
 
+    sp<ryActor> temp = std::make_shared<ryActor>(shared_from_this());
+    temp->getPos() = {512.f, 384.f};
 
-
-
-
-
-
-
+    auto bg = std::make_unique<bourgeoisieBackground>(temp);
+    bg->setScreenSize({1024.0f, 768.0f});
+    bg->setBGTextures({GetTexture("Assets/Farback01.png"), GetTexture("Assets/Farback02.png")});
+    bg->setScrollSpeed(-200.f);
 
 }
 
@@ -222,4 +232,12 @@ void Game::AddSprite(const sp<rysprite>& ptr) {
         auto iter = pictures.rbegin();
         for(; iter != pictures.rend() && ptr->getDrawOrder() < (*iter)->getDrawOrder(); ++iter);
         pictures.insert(iter.base(), ptr);
+}
+
+void Game::removeActor(std::shared_ptr<ryActor>) {
+
+}
+
+SDL_Texture * Game::GetTexture(const std::string &fileName) {
+    return nullptr;
 }

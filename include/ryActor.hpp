@@ -30,7 +30,9 @@ public:
 
     State getState() const{ return myState; }
     ryvec2 getPos() const { return position; }
+    ryvec2& getPos() { return position; }
     float getScale() const { return scale; }
+    float& getScale() { return scale; }
     float getRotation() const { return radRotation; }
     float getRotationDeg() const { return radRotation toDeg; }
 
