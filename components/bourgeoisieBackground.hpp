@@ -8,7 +8,7 @@
 
 #include <vector>
 #include "rysprite.hpp"
-#include "ryvec2.hpp"
+#include "../util/ryvec2.hpp"
 
 class bourgeoisieBackground : public rysprite {
     struct BGTexture{

@@ -3,11 +3,11 @@
 //
 
 #include "../include/Game.hpp"
-#include "../include/ryvec2.hpp"
+#include "../util/ryvec2.hpp"
 #include "../include/ryActor.hpp"
-#include "../include/rysprite.hpp"
+#include "../components/rysprite.hpp"
 #include "../include/ship.hpp"
-#include "../include/bourgeoisieBackground.hpp"
+#include "../components/bourgeoisieBackground.hpp"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <algorithm>

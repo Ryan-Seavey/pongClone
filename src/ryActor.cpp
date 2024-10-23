@@ -4,7 +4,7 @@
 
 #include <algorithm>
 #include "../include/ryActor.hpp"
-#include "../include/proletariat.hpp"
+#include "../components/proletariat.hpp"
 
 void ryActor::update(float dT) {
     if(myState not_eq Active) return;

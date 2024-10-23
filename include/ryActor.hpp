@@ -7,7 +7,7 @@
 #include <memory>
 #include <utility>
 #include <vector>
-#include "ryvec2.hpp"
+#include "../util/ryvec2.hpp"
 
 class ryActor : public std::enable_shared_from_this<ryActor> {
 public:

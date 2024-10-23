@@ -2,7 +2,7 @@
 // Created by ryanseavey on 10/16/24.
 //
 
-#include "../include/rysprite.hpp"
+#include "rysprite.hpp"
 #include "../include/ryActor.hpp"
 #include <SDL2/SDL.h>
 

@@ -12,17 +12,17 @@ add_compile_definitions(toDeg=*180.0/3.14159265358979323846)
 add_executable(MortalKombatR main.cpp
         src/Game.cpp
         include/Game.hpp
-        include/ryvec2.hpp
+        util/ryvec2.hpp
         src/ryActor.cpp
         include/ryActor.hpp
-        src/proletariat.cpp
-        include/proletariat.hpp
-        src/rysprite.cpp
-        include/rysprite.hpp
-        src/animated.cpp
-        include/animated.hpp
-        src/bourgeoisieBackground.cpp
-        include/bourgeoisieBackground.hpp
+        components/proletariat.cpp
+        components/proletariat.hpp
+        components/rysprite.cpp
+        components/rysprite.hpp
+        components/animated.cpp
+        components/animated.hpp
+        components/bourgeoisieBackground.cpp
+        components/bourgeoisieBackground.hpp
         src/ship.cpp
         include/ship.hpp)
 

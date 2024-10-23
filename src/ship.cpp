@@ -5,7 +5,7 @@
 #include <utility>
 
 #include "../include/ship.hpp"
-#include "../include/animated.hpp"
+#include "../components/animated.hpp"
 #include "../include/Game.hpp"
 
 
