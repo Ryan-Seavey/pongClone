@@ -17,7 +17,7 @@ class bourgeoisieBackground : public rysprite {
     };
 public:
 
-    bourgeoisieBackground(PRO_DEFAULT_ARGS);
+    bourgeoisieBackground(PRO_DEFAULT_ARGS) : rysprite(std::move(owner), uO) {};
 
     void update(float dT) override;
 

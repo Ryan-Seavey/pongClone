@@ -13,8 +13,8 @@ void ship::updateActor(float dT) {
     ryActor::updateActor(dT);
 }
 
-ship::ship(std::weak_ptr<Game> boss) :
-ryActor(std::move(boss)), rightSpeed{}, downSpeed{} {
+ship::ship(const std::weak_ptr<Game>& boss) :
+ryActor(boss), rightSpeed{}, downSpeed{} {
     std::shared_ptr<animated> asc = std::make_shared<animated>(shared_from_this());
     auto game = boss.lock();
     if(not game) return;

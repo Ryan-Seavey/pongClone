@@ -5,8 +5,8 @@
 //main really just purely is the entry point into this whole debacle,
 //don't ya know?
 int main() {
-    Game game;
-    if(game.isInitialized()) game.RunLoop();
-    game.Shutdown();
+    sp<Game> game = std::make_shared<Game>();
+    game->RunLoop();
+    game->Shutdown();
     return EXIT_SUCCESS;
 }

@@ -5,6 +5,7 @@
 #ifndef MORTALKOMBATR_RYACTOR_HPP
 #define MORTALKOMBATR_RYACTOR_HPP
 #include <memory>
+#include <utility>
 #include <vector>
 #include "ryvec2.hpp"
 
@@ -40,8 +41,8 @@ private:
     State myState;
 
     ryvec2 position;
-    float scale;
-    float radRotation;
+    float scale{};
+    float radRotation{};
 
     std::weak_ptr<Game> boss;
     std::vector<std::shared_ptr<proletariat>> components;
