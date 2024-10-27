@@ -10,7 +10,7 @@
 #include <vector>
 class animated : public rysprite {
 public:
-    animated(PRO_DEFAULT_ARGS);
+    animated(PRO_DEFAULT_ARGS) : rysprite(owner, uO) { };
 
     ~animated() override = default;
 

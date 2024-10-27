@@ -10,7 +10,7 @@
 
 class rysprite : public proletariat {
 public:
-    rysprite(PRO_DEFAULT_ARGS) : proletariat(std::move(owner), uO) {};
+    rysprite(PRO_DEFAULT_ARGS) : proletariat(owner, uO) {};
     ~rysprite() override = default;
 
     virtual void Draw(struct SDL_Renderer* renderer);

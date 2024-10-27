@@ -18,6 +18,4 @@ void animated::update(float dT) {
     }
 }
 
-animated::animated(std::weak_ptr<ryActor> owner, int uO) : rysprite(std::move(owner), uO) {
 
-}

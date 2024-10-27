@@ -8,11 +8,11 @@
 template <class T> using sp = std::shared_ptr<T>;
 template <class T> using wp = std::weak_ptr<T>;
 template <class T> using up = std::unique_ptr<T>;
-#define PRO_DEFAULT_ARGS class std::weak_ptr<class ryActor> owner, int uO = 100
+#define PRO_DEFAULT_ARGS class ryActor * owner, int uO = 100
 
 class proletariat {
 public:
-    proletariat(PRO_DEFAULT_ARGS) : Boss(std::move(owner)), updateOrder{uO} {};
+    proletariat(PRO_DEFAULT_ARGS) : Boss(owner), updateOrder{uO} {};
 
     virtual ~proletariat() = default;
 
@@ -20,7 +20,7 @@ public:
     int getUpdateOrder() const { return updateOrder; }
 
 protected:
-    std::weak_ptr<ryActor> Boss;
+    ryActor * Boss;
 
     int updateOrder;
 };

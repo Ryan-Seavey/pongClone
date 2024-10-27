@@ -10,7 +10,7 @@
 
 class ship : public ryActor {
 public:
-    ship(const std::weak_ptr<Game>& boss);
+    ship(Game * boss);
     ~ship() override = default;
 
     void updateActor(float dT) override;

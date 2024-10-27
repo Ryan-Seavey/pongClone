@@ -44,11 +44,11 @@ public:
 
     void AddSprite(const sp<class rysprite>&);
 
+    struct SDL_Texture* GetTexture(const std::string& fileName);
 private:
     void ProcessInput();
     void UpdateGame();
     void GenerateOutput();
-    struct SDL_Texture* GetTexture(const std::string& fileName);
 
     //constructor helpers
     void SDLmaker3000() noexcept;

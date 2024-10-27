@@ -21,7 +21,7 @@ Game::Game()
 WINDOW_H{255}, WINDOW_W{400},
 TicksMinecraft{}, isUpdatingActors{} {
     SDLmaker3000();
-
+    GameMaker4000();
 }
 
 void Game::SDLmaker3000() noexcept {
@@ -61,14 +61,14 @@ void Game::SDLmaker3000() noexcept {
 }
 
 void Game::GameMaker4000() noexcept {
-    rocket = std::make_shared<ship>(shared_from_this());
+    rocket = std::make_shared<ship>(this);
     rocket->getPos() = {200.f, 384.f};
     rocket->getScale() = 1.5f;
 
-    sp<ryActor> temp = std::make_shared<ryActor>(shared_from_this());
+    sp<ryActor> temp = std::make_shared<ryActor>(this);
     temp->getPos() = {512.f, 384.f};
 
-    auto bg = std::make_unique<bourgeoisieBackground>(temp);
+    auto bg = std::make_unique<bourgeoisieBackground>(temp.get());
     bg->setScreenSize({1024.0f, 768.0f});
     bg->setBGTextures({GetTexture("Assets/Farback01.png"), GetTexture("Assets/Farback02.png")});
     bg->setScrollSpeed(-200.f);

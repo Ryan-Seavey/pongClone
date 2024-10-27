@@ -17,7 +17,7 @@ public:
         Dead
     };
 
-    ryActor(std::weak_ptr<class Game> chief) : boss{std::move(chief)} {} ;
+    ryActor(class Game * chief) : boss{chief} {} ;
     virtual ~ryActor() = default;
 
     void update(float dT);
@@ -44,7 +44,7 @@ private:
     float scale{};
     float radRotation{};
 
-    std::weak_ptr<Game> boss;
+    Game * boss;
     std::vector<std::shared_ptr<proletariat>> components;
 };
 

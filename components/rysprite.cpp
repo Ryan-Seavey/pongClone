@@ -12,20 +12,18 @@ void rysprite::SetTexture(SDL_Texture *texture) {
 }
 
 void rysprite::Draw(SDL_Renderer *renderer) {
-    auto ptr = Boss.lock();
-    if(not ptr && not myTexture) return;
 
     SDL_Rect r;
-    r.w = static_cast<int>(width * ptr->getScale());
-    r.h = static_cast<int>(height * ptr->getScale());
-    r.x = static_cast<int>(ptr->getPos().x - r.w /2);
-    r.y = static_cast<int>(ptr->getPos().y - r.h /2);
+    r.w = static_cast<int>(width * Boss->getScale());
+    r.h = static_cast<int>(height * Boss->getScale());
+    r.x = static_cast<int>(Boss->getPos().x - r.w /2);
+    r.y = static_cast<int>(Boss->getPos().y - r.h /2);
 
     SDL_RenderCopyEx(renderer,
                      myTexture,
                      nullptr,
                      &r,
-                     ptr->getRotationDeg(),
+                     Boss->getRotationDeg(),
                      nullptr,
                      SDL_FLIP_NONE);
 }
