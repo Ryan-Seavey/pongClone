@@ -8,6 +8,7 @@
 #include "../components/rysprite.hpp"
 #include "../include/ship.hpp"
 #include "../components/bourgeoisieBackground.hpp"
+#include "../components/animated.hpp"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <algorithm>
@@ -64,6 +65,7 @@ void Game::GameMaker4000() noexcept {
     rocket = std::make_shared<ship>(this);
     rocket->getPos() = {200.f, 384.f};
     rocket->getScale() = 1.5f;
+    AddActor(std::move(rocket));
 
     sp<ryActor> temp = std::make_shared<ryActor>(this);
     temp->getPos() = {WINDOW_W/2.f, WINDOW_H/2.f};
@@ -73,6 +75,7 @@ void Game::GameMaker4000() noexcept {
     bg->setBGTextures({GetTexture("../zAssets/Farback01.png"), GetTexture("../zAssets/Farback02.png")});
     bg->setScrollSpeed(-100.f);
     AddSprite(bg);
+    temp->addComponent(bg);
 
     bg = std::make_shared<bourgeoisieBackground>(temp.get(), 50);
     bg->setScreenSize({static_cast<float>(WINDOW_W), static_cast<float>(WINDOW_H)});
@@ -82,6 +85,7 @@ void Game::GameMaker4000() noexcept {
                       });
     bg->setScrollSpeed(-200.f);
     AddSprite(bg);
+    temp->addComponent(bg);
     AddActor(std::move(temp));
     initializationSuccessful = true;
 }

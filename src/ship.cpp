@@ -23,5 +23,6 @@ ryActor(boss), rightSpeed{}, downSpeed{} {
             boss->GetTexture("../zAssets/Ship04.png"),
     };
     asc->setAnimTextures(std::move(anims));
+    addComponent(std::move(asc));
 }
 

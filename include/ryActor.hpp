@@ -38,7 +38,7 @@ public:
     float getRotationDeg() const { return radRotation toDeg; }
 
 private:
-    State myState;
+    State myState{Active};
 
     ryvec2 position;
     float scale{};
