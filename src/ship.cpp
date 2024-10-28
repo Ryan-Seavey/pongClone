@@ -17,7 +17,11 @@ ship::ship(Game * boss) :
 ryActor(boss), rightSpeed{}, downSpeed{} {
     std::shared_ptr<animated> asc = std::make_shared<animated>(this);
     std::vector<SDL_Texture*> anims = {
-            boss->GetTexture("zAssets/rocket.png")
+            boss->GetTexture("../zAssets/Ship01.png"),
+            boss->GetTexture("../zAssets/Ship02.png"),
+            boss->GetTexture("../zAssets/Ship03.png"),
+            boss->GetTexture("../zAssets/Ship04.png"),
     };
+    asc->setAnimTextures(std::move(anims));
 }
 

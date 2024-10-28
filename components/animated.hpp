@@ -16,7 +16,7 @@ public:
 
     void update(float dT) override;
 
-    void setAnimTextures(const std::vector<up<SDL_Texture>>& txtr);
+    void setAnimTextures(std::vector<SDL_Texture*>&& txtr);
     float getFPS() const { return FPS; }
     void setFPS(float fps) { FPS = fps; }
 

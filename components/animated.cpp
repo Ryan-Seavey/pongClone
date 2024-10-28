@@ -18,4 +18,12 @@ void animated::update(float dT) {
     }
 }
 
+void animated::setAnimTextures(std::vector<SDL_Texture *> &&txtr) {
+    animationFrames = std::move(txtr);
+    if(not animationFrames.empty()){
+        currentFrame = 0.f;
+        SetTexture(animationFrames[0]);
+    }
+}
+
 

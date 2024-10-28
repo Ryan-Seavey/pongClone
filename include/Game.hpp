@@ -6,6 +6,7 @@
 #define MORTALKOMBATR_GAME_HPP
 #include <memory>
 #include <deque>
+#include <unordered_map>
 template <class T> using sp = std::shared_ptr<T>;
 template <class T> using wp = std::weak_ptr<T>;
 template <class T> using up = std::unique_ptr<T>;
@@ -25,8 +26,9 @@ class Game : public std::enable_shared_from_this<Game> {
     bool initializationSuccessful;
     unsigned long TicksMinecraft;
     std::deque<std::shared_ptr<class ryActor>> workers, freeAgents;
+    std::deque<sp<class rysprite>> sodaSprite;
 
-    std::deque<sp<class rysprite>> pictures;
+    std::unordered_map<std::string, class SDL_Texture *> pictures;
 
     sp<class ship> rocket;
 public:

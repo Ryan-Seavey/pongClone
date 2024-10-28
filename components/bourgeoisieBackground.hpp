@@ -33,8 +33,8 @@ public:
         return scrollSpeed;
     }
 
-    void setScrollSpeed(float scrollSpeed) {
-        bourgeoisieBackground::scrollSpeed = scrollSpeed;
+    void setScrollSpeed(float scrl) {
+        bourgeoisieBackground::scrollSpeed = scrl;
     }
 private:
     std::vector<BGTexture> textures;

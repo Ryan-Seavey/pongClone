@@ -2,7 +2,9 @@
 // Created by ryanseavey on 10/17/24.
 //
 
+#include <SDL.h>
 #include "bourgeoisieBackground.hpp"
+#include "../include/ryActor.hpp"
 
 void bourgeoisieBackground::update(float dT) {
     proletariat::update(dT);
@@ -15,7 +17,22 @@ void bourgeoisieBackground::update(float dT) {
 }
 
 void bourgeoisieBackground::Draw(struct SDL_Renderer *renderer) {
-    rysprite::Draw(renderer);
+    for (auto& bg : textures){
+        SDL_Rect r;
+
+        r.w = static_cast<int>(screenSize.x);
+        r.h = static_cast<int>(screenSize.y);
+
+        r.x = static_cast<int>(Boss->getPos().x - r.w / 2 + bg.offset.x);
+        r.y = static_cast<int>(Boss->getPos().y - r.w / 2 + bg.offset.y);
+
+        SDL_RenderCopy(
+                renderer,
+                bg.myTexture,
+                nullptr,
+                &r
+                );
+    }
 }
 
 void bourgeoisieBackground::setBGTextures(const std::vector<SDL_Texture *> & x) {

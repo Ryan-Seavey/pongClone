@@ -68,11 +68,11 @@ void Game::GameMaker4000() noexcept {
     sp<ryActor> temp = std::make_shared<ryActor>(this);
     temp->getPos() = {512.f, 384.f};
 
-    auto bg = std::make_unique<bourgeoisieBackground>(temp.get());
-    bg->setScreenSize({1024.0f, 768.0f});
-    bg->setBGTextures({GetTexture("Assets/Farback01.png"), GetTexture("Assets/Farback02.png")});
+    auto bg = std::make_shared<bourgeoisieBackground>(temp.get());
+    bg->setScreenSize({static_cast<float>(WINDOW_H), static_cast<float>(WINDOW_W)});
+    bg->setBGTextures({GetTexture("../zAssets/Farback01.png"), GetTexture("../zAssets/Farback02.png")});
     bg->setScrollSpeed(-200.f);
-
+    AddSprite(bg);
 
     initializationSuccessful = true;
 }
@@ -152,6 +152,8 @@ void Game::GenerateOutput() {
             );
     SDL_RenderClear(Renderma);
 
+    for(const auto& sprite : sodaSprite)
+        sprite->Draw(Renderma);
 
 
     SDL_RenderPresent(Renderma);
@@ -168,9 +170,9 @@ void Game::AddActor(std::shared_ptr<ryActor>&& a) {
 }
 
 void Game::AddSprite(const sp<rysprite>& ptr) {
-        auto iter = pictures.rbegin();
-        for(; iter != pictures.rend() && ptr->getDrawOrder() < (*iter)->getDrawOrder(); ++iter);
-        pictures.insert(iter.base(), ptr);
+        auto iter = sodaSprite.rbegin();
+        for(; iter != sodaSprite.rend() && ptr->getDrawOrder() < (*iter)->getDrawOrder(); ++iter);
+        sodaSprite.insert(iter.base(), ptr);
 }
 
 void Game::removeActor(std::shared_ptr<ryActor>) {
@@ -178,5 +180,16 @@ void Game::removeActor(std::shared_ptr<ryActor>) {
 }
 
 SDL_Texture * Game::GetTexture(const std::string &fileName) {
-    return nullptr;
+    SDL_Texture * tex{};
+
+    SDL_Surface * surf{IMG_Load(fileName.c_str())};
+    if(not surf){
+        SDL_Log("No textures here, ese %s", fileName.c_str());
+        return nullptr;
+    }
+    tex = SDL_CreateTextureFromSurface(Renderma, surf);
+    SDL_FreeSurface(surf);
+
+    pictures.emplace(fileName, tex);
+    return tex;
 }
