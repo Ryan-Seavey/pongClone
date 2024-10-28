@@ -72,9 +72,17 @@ void Game::GameMaker4000() noexcept {
     bg->setScreenSize({static_cast<float>(WINDOW_W),static_cast<float>(WINDOW_H)});
     bg->setBGTextures({GetTexture("../zAssets/Farback01.png"), GetTexture("../zAssets/Farback02.png")});
     bg->setScrollSpeed(-100.f);
-    AddActor(std::move(temp));
     AddSprite(bg);
 
+    bg = std::make_shared<bourgeoisieBackground>(temp.get(), 50);
+    bg->setScreenSize({static_cast<float>(WINDOW_W), static_cast<float>(WINDOW_H)});
+    bg->setBGTextures({
+                              GetTexture("../zAssets/Stars.png"),
+                              GetTexture("../zAssets/Stars.png")
+                      });
+    bg->setScrollSpeed(-200.f);
+    AddSprite(bg);
+    AddActor(std::move(temp));
     initializationSuccessful = true;
 }
 
