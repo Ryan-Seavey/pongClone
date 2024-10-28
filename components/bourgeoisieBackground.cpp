@@ -24,7 +24,7 @@ void bourgeoisieBackground::Draw(struct SDL_Renderer *renderer) {
         r.h = static_cast<int>(screenSize.y);
 
         r.x = static_cast<int>(Boss->getPos().x - r.w / 2 + bg.offset.x);
-        r.y = static_cast<int>(Boss->getPos().y - r.w / 2 + bg.offset.y);
+        r.y = static_cast<int>(Boss->getPos().y - r.h / 2 + bg.offset.y);
 
         SDL_RenderCopy(
                 renderer,

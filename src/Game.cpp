@@ -66,12 +66,13 @@ void Game::GameMaker4000() noexcept {
     rocket->getScale() = 1.5f;
 
     sp<ryActor> temp = std::make_shared<ryActor>(this);
-    temp->getPos() = {512.f, 384.f};
+    temp->getPos() = {WINDOW_W/2.f, WINDOW_H/2.f};
 
     auto bg = std::make_shared<bourgeoisieBackground>(temp.get());
-    bg->setScreenSize({static_cast<float>(WINDOW_H), static_cast<float>(WINDOW_W)});
+    bg->setScreenSize({static_cast<float>(WINDOW_W),static_cast<float>(WINDOW_H)});
     bg->setBGTextures({GetTexture("../zAssets/Farback01.png"), GetTexture("../zAssets/Farback02.png")});
-    bg->setScrollSpeed(-200.f);
+    bg->setScrollSpeed(-100.f);
+    AddActor(std::move(temp));
     AddSprite(bg);
 
     initializationSuccessful = true;

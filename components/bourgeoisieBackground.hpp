@@ -25,8 +25,8 @@ public:
 
     void setBGTextures(const std::vector<SDL_Texture *>&);
 
-    void setScreenSize(const ryvec2 &screenSize) {
-        bourgeoisieBackground::screenSize = screenSize;
+    void setScreenSize(const ryvec2 &ss) {
+        bourgeoisieBackground::screenSize = ss;
     }
 
     float getScrollSpeed() const {
