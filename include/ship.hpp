@@ -16,8 +16,8 @@ public:
     void updateActor(float dT) override;
 
 private:
-    float rightSpeed;
-    float downSpeed;
+    float rightSpeed{};
+    float downSpeed{};
 };
 
 

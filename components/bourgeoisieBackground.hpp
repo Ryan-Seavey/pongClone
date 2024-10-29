@@ -39,7 +39,7 @@ public:
 private:
     std::vector<BGTexture> textures;
     ryvec2 screenSize;
-    float scrollSpeed;
+    float scrollSpeed{100};
 };
 
 

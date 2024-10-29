@@ -22,8 +22,8 @@ public:
 
 private:
     std::vector<SDL_Texture*> animationFrames;
-    float currentFrame;
-    float FPS;
+    float currentFrame{};
+    float FPS{60};
 };
 
 

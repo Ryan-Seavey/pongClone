@@ -7,7 +7,7 @@
 #include "../components/proletariat.hpp"
 
 void ryActor::update(float dT) {
-    if(myState not_eq Active) return;
+    if(myState == Dead) return;
     updateComponents(dT);
     updateActor(dT);
 }
@@ -24,12 +24,11 @@ void ryActor::updateActor(float dT) {
 }
 
 void ryActor::addComponent(const std::shared_ptr<proletariat>& newHire) {
-    auto iter = std::ranges::upper_bound(
-            components, newHire->getUpdateOrder(), {},
-            [](const sp<proletariat>& hire){
-                    return hire->getUpdateOrder();
-                }
-            );
+    auto iter = std::ranges::lower_bound(
+            components, newHire,
+            [](const sp<proletariat>& a, const sp<proletariat>& b) {
+                return a->getUpdateOrder() < b->getUpdateOrder();
+            });
     components.insert(iter, newHire);
 }
 

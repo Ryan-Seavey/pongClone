@@ -25,9 +25,9 @@ public:
 private:
     SDL_Texture* myTexture;
 
-    int drawOrder;
+    int drawOrder{100};
 
-    int width, height;
+    int width{256}, height{256};
 };
 
 
