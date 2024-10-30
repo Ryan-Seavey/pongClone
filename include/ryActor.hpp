@@ -33,7 +33,7 @@ public:
     ryvec2 getPos() const { return position; }
     ryvec2& getPos() { return position; }
     float getScale() const { return scale; }
-    float& getScale() { return scale; }
+    void setScale(float n) { scale = n; }
     float getRotation() const { return radRotation; }
     float getRotationDeg() const { return radRotation toDeg; }
 

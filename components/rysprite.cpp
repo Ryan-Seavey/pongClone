@@ -18,12 +18,16 @@ void rysprite::Draw(SDL_Renderer *renderer) {
     r.h = static_cast<int>(height * Boss->getScale());
     r.x = static_cast<int>(Boss->getPos().x - r.w /2);
     r.y = static_cast<int>(Boss->getPos().y - r.h /2);
-
-    SDL_RenderCopyEx(renderer,
+    SDL_Log("Drawing sprite at position: %d,%d with size: %d,%d", r.x, r.y, r.w, r.h);
+    if (0 != SDL_RenderCopyEx(renderer,
                      myTexture,
                      nullptr,
                      &r,
                      Boss->getRotationDeg(),
                      nullptr,
-                     SDL_FLIP_NONE);
+                     SDL_FLIP_NONE)) std::abort();
+}
+
+void rysprite::update(float dT) {
+    proletariat::update(dT);
 }

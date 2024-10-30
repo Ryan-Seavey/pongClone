@@ -62,10 +62,6 @@ void Game::SDLmaker3000() noexcept {
 }
 
 void Game::GameMaker4000() noexcept {
-    rocket = std::make_shared<ship>(this);
-    rocket->getPos() = {200.f, 384.f};
-    rocket->getScale() = 1.5f;
-    AddActor(std::move(rocket));
 
     sp<ryActor> temp = std::make_shared<ryActor>(this);
     temp->getPos() = {WINDOW_W/2.f, WINDOW_H/2.f};
@@ -87,6 +83,10 @@ void Game::GameMaker4000() noexcept {
     AddSprite(bg);
     temp->addComponent(bg);
     AddActor(std::move(temp));
+    rocket = std::make_shared<ship>(this);
+    rocket->getPos() = {200.f, 384.f};
+    rocket->setScale(1.5f);
+    AddActor(std::move(rocket));
     initializationSuccessful = true;
 }
 
@@ -167,7 +167,7 @@ void Game::GenerateOutput() {
 
     for(const auto& sprite : sodaSprite)
         sprite->Draw(Renderma);
-
+    SDL_Log("Number of sprites to render: %zu", sodaSprite.size());
 
     SDL_RenderPresent(Renderma);
 }

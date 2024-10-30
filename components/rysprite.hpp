@@ -22,8 +22,10 @@ public:
 
     int getHeight() const { return height; }
 
+    virtual void update(float dT) override;
+
 private:
-    SDL_Texture* myTexture;
+    SDL_Texture* myTexture{};
 
     int drawOrder{100};
 

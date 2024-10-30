@@ -7,7 +7,7 @@
 #include "animated.hpp"
 
 void animated::update(float dT) {
-    //rysprite::update(dT);
+    rysprite::update(dT);
 
     if(animationFrames.empty()) return;
 
