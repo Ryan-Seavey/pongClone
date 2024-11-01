@@ -2,7 +2,7 @@
 // Created by ryanseavey on 10/17/24.
 //
 
-#include <SDL.h>
+#include <SDL2/SDL.h>
 #include "bourgeoisieBackground.hpp"
 #include "../include/ryActor.hpp"
 
