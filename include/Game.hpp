@@ -7,6 +7,7 @@
 #include <memory>
 #include <deque>
 #include <unordered_map>
+#include <SDL2/SDL.h>
 template <class T> using sp = std::shared_ptr<T>;
 template <class T> using wp = std::weak_ptr<T>;
 template <class T> using up = std::unique_ptr<T>;
@@ -18,7 +19,8 @@ class Game : public std::enable_shared_from_this<Game> {
 
     class SDL_Window* Window;
 
-    class SDL_Renderer* Renderma;
+    //class SDL_Renderer* Renderma; Goodbye renderer, hello context!
+    SDL_GLContext myContext;
 
     bool isRunning;
 

@@ -12,6 +12,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <algorithm>
+#include <GL/glew.h>
 
 #define WHITE 255,255,255,255
 #define thickness 30
@@ -39,7 +40,7 @@ void Game::SDLmaker3000() noexcept {
             100,
             400,
             225,
-            SDL_WINDOW_FULLSCREEN_DESKTOP
+            SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_OPENGL
     );
     if(not Window){
         SDL_Log("O captain! My captain, the Window ship hath not even left port! %s", SDL_GetError());
@@ -47,16 +48,33 @@ void Game::SDLmaker3000() noexcept {
     } else {
         SDL_GetWindowSize(Window, &WINDOW_W, &WINDOW_H);
     }
-    //Turn on the lights
-    Renderma = SDL_CreateRenderer(
-            Window,
-            -1,
-            SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC
-    );
-    if(not Renderma){
-        SDL_Log("O captain! My captain, the renderer initializes not! %s", SDL_GetError());
-        initializationSuccessful = false;
+    //Turn on the--now OpenGL--lights
+    SDL_GL_SetAttribute(
+            SDL_GL_CONTEXT_PROFILE_MASK,
+            SDL_GL_CONTEXT_PROFILE_CORE);
+
+    //version 3.3
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
+
+    //set colors' bits
+    SDL_GL_SetAttribute(SDL_GL_RED_SIZE, 8);
+    SDL_GL_SetAttribute(SDL_GL_GREEN_SIZE, 8);
+    SDL_GL_SetAttribute(SDL_GL_BLUE_SIZE, 8);
+    SDL_GL_SetAttribute(SDL_GL_ALPHA_SIZE, 8);
+
+    //mmmm double buffering (I don't know what double buffering is)
+    SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, true);
+    //mmmm hardware acceleration...
+    SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, true);
+
+    myContext = SDL_GL_CreateContext(Window);
+
+    glewExperimental = GL_TRUE;
+    if(glewInit() != GLEW_OK){
+        SDL_Log("Glew has fallen...");
     }
+    glGetError();
 
     IMG_Init(IMG_INIT_PNG);
 }
@@ -105,6 +123,7 @@ void Game::RunLoop() {
 }
 
 void Game::Shutdown() {
+    SDL_GL_DeleteContext(myContext);
     SDL_DestroyWindow(Window);
     SDL_Quit();
 }
@@ -156,20 +175,20 @@ void Game::UpdateGame() {
 }
 
 void Game::GenerateOutput() {
-    SDL_SetRenderDrawColor(
-            Renderma,
-            '!',      //R
-            155,  //G
-            'a', //B
-            255 //A
+    glClearColor(
+            '!'/255.f,      //R
+            155/255.f,  //G
+            'a'/255.f, //B
+            1 //A
             );
-    SDL_RenderClear(Renderma);
+    glClear(GL_COLOR_BUFFER_BIT);
 
-    for(const auto& sprite : sodaSprite)
-        sprite->Draw(Renderma);
-    SDL_Log("Number of sprites to render: %zu", sodaSprite.size());
+    //for(const auto& sprite : sodaSprite)
+        //sprite->Draw(Renderma);
+    //SDL_Log("Number of sprites to render: %zu", sodaSprite.size());
 
-    SDL_RenderPresent(Renderma);
+    //SDL_RenderPresent(Renderma);
+    SDL_GL_SwapWindow(Window);
 }
 
 
@@ -200,9 +219,9 @@ SDL_Texture * Game::GetTexture(const std::string &fileName) {
         SDL_Log("No textures here, ese %s", fileName.c_str());
         return nullptr;
     }
-    tex = SDL_CreateTextureFromSurface(Renderma, surf);
+    //tex = SDL_CreateTextureFromSurface(Renderma, surf);
     SDL_FreeSurface(surf);
 
     pictures.emplace(fileName, tex);
-    return tex;
+    return nullptr;
 }
