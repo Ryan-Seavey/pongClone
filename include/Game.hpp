@@ -22,6 +22,8 @@ class Game : public std::enable_shared_from_this<Game> {
     //class SDL_Renderer* Renderma; Goodbye renderer, hello context!
     SDL_GLContext myContext;
 
+    up<class ryVertexArray> spriteVertices_;
+
     bool isRunning;
 
     bool isUpdatingActors;
@@ -57,6 +59,7 @@ private:
     //constructor helpers
     void SDLmaker3000() noexcept;
     void GameMaker4000() noexcept;
+    void initSpriteVertices();
 };
 
 

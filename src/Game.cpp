@@ -13,6 +13,7 @@
 #include <SDL2/SDL_image.h>
 #include <algorithm>
 #include <GL/glew.h>
+#include "../include/ryVertexArray.hpp"
 
 #define WHITE 255,255,255,255
 #define thickness 30
@@ -224,4 +225,18 @@ SDL_Texture * Game::GetTexture(const std::string &fileName) {
 
     pictures.emplace(fileName, tex);
     return nullptr;
+}
+
+void Game::initSpriteVertices() {
+    float vertexBuffer[] = {
+            -0.5f, 0.5f, 0.0f,
+            0.5f, 0.5f, 0.0f,
+            0.5f, -0.5f, 0.0f,
+            -0.5f, -0.5f, 0.0f
+    };
+    unsigned indexBuffer [] = {
+            0, 1, 2,
+            2, 3, 0
+    };
+    spriteVertices_ = std::make_unique<ryVertexArray>(vertexBuffer, 4, indexBuffer, 6);
 }

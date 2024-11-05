@@ -35,6 +35,8 @@ add_executable(MortalKombatR main.cpp
         src/ship.cpp
         include/ship.hpp
         factory/baseBuilder.hpp
-        factory/proletariatAndFriendsBuilder.hpp)
+        factory/proletariatAndFriendsBuilder.hpp
+        src/ryVertexArray.cpp
+        include/ryVertexArray.hpp)
 
 target_link_libraries(MortalKombatR ${ALL_LIBRARIES})
