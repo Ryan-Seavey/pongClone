@@ -8,6 +8,8 @@
 #include <deque>
 #include <unordered_map>
 #include <SDL2/SDL.h>
+#include "ryVertexArray.hpp"
+
 template <class T> using sp = std::shared_ptr<T>;
 template <class T> using wp = std::weak_ptr<T>;
 template <class T> using up = std::unique_ptr<T>;

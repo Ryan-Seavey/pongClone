@@ -44,3 +44,7 @@ ryVertexArray::~ryVertexArray() {
     glDeleteBuffers(1, &indexBuffer_);
     glDeleteVertexArrays(1, &vertexArray_);
 }
+
+void ryVertexArray::setActive() {
+    glBindVertexArray(vertexArray_);
+}

@@ -13,7 +13,7 @@ public:
     ~ryVertexArray();
 
     //set this as the active vertex array for drawing
-    void setActive() { glBindVertexArray(vertexArray_); };
+    void setActive();
 
     unsigned numIndicies() const{ return numIndicies_; };
     unsigned numVerticies() const { return numVerticies_; }
