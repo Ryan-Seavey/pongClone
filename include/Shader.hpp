@@ -10,10 +10,13 @@
 #include <GL/glew.h>
 
 class Shader {
-    Shader();
+public:
+    Shader() = default;
+    Shader(const std::string& fileName, GLenum shaderType, GLuint& outShader);
     ~Shader();
 
     bool load(const std::string& vertName, const std::string& fragName);
+    void unload();
     void setActive();
 
 private:

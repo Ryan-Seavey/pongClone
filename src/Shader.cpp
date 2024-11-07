@@ -28,3 +28,56 @@ bool Shader::compileShader(const std::string &fileName, GLenum shaderType, GLuin
     }
     return true;
 }
+
+bool Shader::isCompiled(GLuint shader) {
+    GLint status;
+    //get the compile status
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &status);
+    if(status == GL_TRUE) return true;
+    char buffer[512];
+    memset(buffer, 0, 512);
+    glGetShaderInfoLog(shader, 511, nullptr, buffer);
+    SDL_Log("GLSL Compile Failed:\n%s", buffer);
+    return false;
+}
+
+bool Shader::load(const std::string &vertName, const std::string &fragName) {
+    if(    not compileShader(vertName, GL_VERTEX_SHADER, vertShader_) ||
+            not compileShader(fragName, GL_FRAGMENT_SHADER, fragShader_))
+            return false;
+    shader_ = glCreateProgram();
+    glAttachShader(shader_, vertShader_);
+    glAttachShader(shader_,fragShader_);
+    glLinkProgram(shader_);
+    return isValidProgram();
+}
+
+bool Shader::isValidProgram() {
+    GLint status;
+    //get the compile status
+    glGetShaderiv(shader_, GL_LINK_STATUS, &status);
+    if(status == GL_TRUE) return true;
+    char buffer[512];
+    memset(buffer, 0, 512);
+    glGetProgramInfoLog(shader_, 511, nullptr, buffer);
+    SDL_Log("Shader Linking Failed:\n%s", buffer);
+    return false;
+}
+
+void Shader::setActive() {
+    glUseProgram(shader_);
+}
+
+void Shader::unload() {
+    glDeleteProgram(shader_);
+    glDeleteShader(vertShader_);
+    glDeleteShader(fragShader_);
+}
+
+Shader::~Shader() {
+    unload();
+}
+
+Shader::Shader(const std::string &fileName, GLenum shaderType, GLuint &outShader) {
+    compileShader(fileName, shaderType, outShader);
+}
