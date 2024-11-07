@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <GL/glew.h>
 #include "../include/ryVertexArray.hpp"
+#include "../include/Shader.hpp"
 
 #define WHITE 255,255,255,255
 #define thickness 30
@@ -24,7 +25,8 @@ Game::Game()
 WINDOW_H{255}, WINDOW_W{400},
 TicksMinecraft{}, isUpdatingActors{} {
     SDLmaker3000();
-    GameMaker4000();
+    //GameMaker4000();
+    ShaderMaker5000();
 }
 
 void Game::SDLmaker3000() noexcept {
@@ -107,6 +109,10 @@ void Game::GameMaker4000() noexcept {
     rocket->setScale(1.5f);
     AddActor(std::move(rocket));
     initializationSuccessful = true;
+}
+
+void Game::ShaderMaker5000() noexcept {
+    loadShaders();
 }
 
 bool Game::isInitialized() const{
@@ -239,4 +245,12 @@ void Game::initSpriteVertices() {
             2, 3, 0
     };
     spriteVertices_ = std::make_unique<ryVertexArray>(vertexBuffer, 4, indexBuffer, 6);
+}
+
+bool Game::loadShaders() {
+    spriteShader_ = std::make_unique<Shader>();
+    bool stat = spriteShader_->load("../shaders/Basic.vert", "../shaders/Basic.frag");
+    if(not stat) return stat;
+    spriteShader_->setActive();
+    return stat;
 }

@@ -9,12 +9,13 @@
 #include <unordered_map>
 #include <SDL2/SDL.h>
 #include "ryVertexArray.hpp"
+#include "Shader.hpp"
 
 template <class T> using sp = std::shared_ptr<T>;
 template <class T> using wp = std::weak_ptr<T>;
 template <class T> using up = std::unique_ptr<T>;
 
-class Game : public std::enable_shared_from_this<Game> {
+class Game {
 
     int WINDOW_H;
     int WINDOW_W;
@@ -24,7 +25,8 @@ class Game : public std::enable_shared_from_this<Game> {
     //class SDL_Renderer* Renderma; Goodbye renderer, hello context!
     SDL_GLContext myContext;
 
-    up<class ryVertexArray> spriteVertices_;
+    up<ryVertexArray> spriteVertices_;
+    up<Shader> spriteShader_;
 
     bool isRunning;
 
@@ -53,6 +55,8 @@ public:
     void AddSprite(const sp<class rysprite>&);
 
     struct SDL_Texture* GetTexture(const std::string& fileName);
+
+    bool loadShaders();
 private:
     void ProcessInput();
     void UpdateGame();
@@ -61,6 +65,7 @@ private:
     //constructor helpers
     void SDLmaker3000() noexcept;
     void GameMaker4000() noexcept;
+    void ShaderMaker5000() noexcept;
     void initSpriteVertices();
 };
 
