@@ -32,8 +32,6 @@ add_executable(MortalKombatR main.cpp
         components/animated.hpp
         components/bourgeoisieBackground.cpp
         components/bourgeoisieBackground.hpp
-        src/ship.cpp
-        include/ship.hpp
         factory/baseBuilder.hpp
         factory/proletariatAndFriendsBuilder.hpp
         src/ryVertexArray.cpp
@@ -41,6 +39,7 @@ add_executable(MortalKombatR main.cpp
         src/Shader.cpp
         include/Shader.hpp
         components/rysprite3d.cpp
-        components/rysprite3d.hpp)
+        components/rysprite3d.hpp
+        src/ship.cpp)
 
 target_link_libraries(MortalKombatR ${ALL_LIBRARIES})

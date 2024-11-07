@@ -34,7 +34,7 @@ class Game {
     bool initializationSuccessful;
     unsigned long TicksMinecraft;
     std::deque<std::shared_ptr<class ryActor>> workers, freeAgents;
-    std::deque<sp<class rysprite>> sodaSprite;
+    std::deque<sp<class rysprite3d>> sodaSprite;
 
     std::unordered_map<std::string, class SDL_Texture *> pictures;
 
@@ -52,7 +52,7 @@ public:
 
     void removeActor(std::shared_ptr<ryActor>);
 
-    void AddSprite(const sp<class rysprite>&);
+    void AddSprite(const sp<class rysprite3d>&);
 
     struct SDL_Texture* GetTexture(const std::string& fileName);
 

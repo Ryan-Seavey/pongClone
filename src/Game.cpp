@@ -5,7 +5,7 @@
 #include "../include/Game.hpp"
 #include "../util/ryvec2.hpp"
 #include "../include/ryActor.hpp"
-#include "../components/rysprite.hpp"
+#include "../components/rysprite3d.hpp"
 #include "../include/ship.hpp"
 #include "../components/bourgeoisieBackground.hpp"
 #include "../components/animated.hpp"
@@ -25,7 +25,7 @@ Game::Game()
 WINDOW_H{255}, WINDOW_W{400},
 TicksMinecraft{}, isUpdatingActors{} {
     SDLmaker3000();
-    //GameMaker4000();
+    GameMaker4000();
     ShaderMaker5000();
 }
 
@@ -87,23 +87,24 @@ void Game::GameMaker4000() noexcept {
     sp<ryActor> temp = std::make_shared<ryActor>(this);
     temp->getPos() = {WINDOW_W/2.f, WINDOW_H/2.f};
 
-    auto bg = std::make_shared<bourgeoisieBackground>(temp.get());
-    bg->setScreenSize({static_cast<float>(WINDOW_W),static_cast<float>(WINDOW_H)});
-    bg->setBGTextures({GetTexture("../zAssets/Farback01.png"), GetTexture("../zAssets/Farback02.png")});
-    bg->setScrollSpeed(-100.f);
-    AddSprite(bg);
-    temp->addComponent(bg);
+//    auto bg = std::make_shared<bourgeoisieBackground>(temp.get());
+//    bg->setScreenSize({static_cast<float>(WINDOW_W),static_cast<float>(WINDOW_H)});
+//    bg->setBGTextures({GetTexture("../zAssets/Farback01.png"), GetTexture("../zAssets/Farback02.png")});
+//    bg->setScrollSpeed(-100.f);
+//    AddSprite(bg);
+//    temp->addComponent(bg);
+//
+//    bg = std::make_shared<bourgeoisieBackground>(temp.get(), 50);
+//    bg->setScreenSize({static_cast<float>(WINDOW_W), static_cast<float>(WINDOW_H)});
+//    bg->setBGTextures({
+//                              GetTexture("../zAssets/Stars.png"),
+//                              GetTexture("../zAssets/Stars.png")
+//                      });
+//    bg->setScrollSpeed(-200.f);
+//    AddSprite(bg);
+//    temp->addComponent(bg);
+//    AddActor(std::move(temp));
 
-    bg = std::make_shared<bourgeoisieBackground>(temp.get(), 50);
-    bg->setScreenSize({static_cast<float>(WINDOW_W), static_cast<float>(WINDOW_H)});
-    bg->setBGTextures({
-                              GetTexture("../zAssets/Stars.png"),
-                              GetTexture("../zAssets/Stars.png")
-                      });
-    bg->setScrollSpeed(-200.f);
-    AddSprite(bg);
-    temp->addComponent(bg);
-    AddActor(std::move(temp));
     rocket = std::make_shared<ship>(this);
     rocket->getPos() = {200.f, 384.f};
     rocket->setScale(1.5f);
@@ -113,6 +114,7 @@ void Game::GameMaker4000() noexcept {
 
 void Game::ShaderMaker5000() noexcept {
     loadShaders();
+    initSpriteVertices();
 }
 
 bool Game::isInitialized() const{
@@ -120,7 +122,7 @@ bool Game::isInitialized() const{
 }
 
 void Game::RunLoop() {
-    if(not initializationSuccessful) GameMaker4000();
+    //if(not initializationSuccessful) GameMaker4000();
     isRunning = true;
     while(isRunning){
         ProcessInput();
@@ -190,9 +192,12 @@ void Game::GenerateOutput() {
             );
     glClear(GL_COLOR_BUFFER_BIT);
 
-    //for(const auto& sprite : sodaSprite)
-        //sprite->Draw(Renderma);
-    //SDL_Log("Number of sprites to render: %zu", sodaSprite.size());
+    spriteShader_->setActive();
+    spriteVertices_->setActive();
+
+    for(const auto& sprite : sodaSprite)
+        sprite->Draw(spriteShader_.get());
+
 
     //SDL_RenderPresent(Renderma);
     SDL_GL_SwapWindow(Window);
@@ -208,7 +213,7 @@ void Game::AddActor(std::shared_ptr<ryActor>&& a) {
     }
 }
 
-void Game::AddSprite(const sp<rysprite>& ptr) {
+void Game::AddSprite(const sp<rysprite3d>& ptr) {
         auto iter = sodaSprite.rbegin();
         for(; iter != sodaSprite.rend() && ptr->getDrawOrder() < (*iter)->getDrawOrder(); ++iter);
         sodaSprite.insert(iter.base(), ptr);
@@ -250,7 +255,10 @@ void Game::initSpriteVertices() {
 bool Game::loadShaders() {
     spriteShader_ = std::make_unique<Shader>();
     bool stat = spriteShader_->load("../shaders/Basic.vert", "../shaders/Basic.frag");
-    if(not stat) return stat;
+    if(not stat){
+        SDL_Log("loadShaders() in game failed!");
+        exit(-1);
+    }
     spriteShader_->setActive();
     return stat;
 }

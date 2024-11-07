@@ -43,8 +43,9 @@ bool Shader::isCompiled(GLuint shader) {
 
 bool Shader::load(const std::string &vertName, const std::string &fragName) {
     if(    not compileShader(vertName, GL_VERTEX_SHADER, vertShader_) ||
-            not compileShader(fragName, GL_FRAGMENT_SHADER, fragShader_))
-            return false;
+            not compileShader(fragName, GL_FRAGMENT_SHADER, fragShader_)){
+        SDL_Log("A shader failed to compile in load()!");
+    }
     shader_ = glCreateProgram();
     glAttachShader(shader_, vertShader_);
     glAttachShader(shader_,fragShader_);
@@ -55,7 +56,7 @@ bool Shader::load(const std::string &vertName, const std::string &fragName) {
 bool Shader::isValidProgram() {
     GLint status;
     //get the compile status
-    glGetShaderiv(shader_, GL_LINK_STATUS, &status);
+    glGetProgramiv(shader_, GL_LINK_STATUS, &status);
     if(status == GL_TRUE) return true;
     char buffer[512];
     memset(buffer, 0, 512);
