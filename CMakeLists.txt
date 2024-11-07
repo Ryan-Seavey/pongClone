@@ -39,6 +39,8 @@ add_executable(MortalKombatR main.cpp
         src/ryVertexArray.cpp
         include/ryVertexArray.hpp
         src/Shader.cpp
-        include/Shader.hpp)
+        include/Shader.hpp
+        components/rysprite3d.cpp
+        components/rysprite3d.hpp)
 
 target_link_libraries(MortalKombatR ${ALL_LIBRARIES})
