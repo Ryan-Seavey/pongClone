@@ -36,3 +36,13 @@ void ryActor::removeComponent(const std::shared_ptr<proletariat>& youAreFired) {
     if(auto iter = std::ranges::find(components, youAreFired); iter != components.end())
         components.erase(iter);
 }
+
+void ryActor::computeWorldTransform() {
+    if (not recomputeWorldTransformNeeded_) return;
+    recomputeWorldTransformNeeded_ = false;
+    worldTransform_ = Matrix4::CreateScale(scale);
+    worldTransform_ = Matrix4::CreateRotationZ(radRotation);
+    worldTransform_ = Matrix4::CreateTranslation(
+            Vector3{position.x, position.y, 0.0f}
+            );
+}

@@ -8,6 +8,7 @@
 #include <utility>
 #include <vector>
 #include "../util/ryvec2.hpp"
+#include "../util/ryMath.hpp"
 
 class ryActor : public std::enable_shared_from_this<ryActor> {
 public:
@@ -17,7 +18,7 @@ public:
         Dead
     };
 
-    ryActor(class Game * chief) : boss{chief} {} ;
+    ryActor(class Game * chief) : boss{chief}, recomputeWorldTransformNeeded_{true} {} ;
     virtual ~ryActor() = default;
 
     void update(float dT);
@@ -28,6 +29,8 @@ public:
 
     void addComponent(const std::shared_ptr<class proletariat>&);
     void removeComponent(const std::shared_ptr<proletariat>&);
+
+    void computeWorldTransform();
 
     State getState() const{ return myState; }
     ryvec2 getPos() const { return position; }
@@ -46,6 +49,9 @@ private:
 
     Game * boss;
     std::vector<std::shared_ptr<proletariat>> components;
+
+    bool recomputeWorldTransformNeeded_;
+    Matrix4 worldTransform_;
 };
 
 
