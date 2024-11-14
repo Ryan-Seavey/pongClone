@@ -40,6 +40,8 @@ add_executable(MortalKombatR main.cpp
         include/Shader.hpp
         components/rysprite3d.cpp
         components/rysprite3d.hpp
-        src/ship.cpp)
+        src/ship.cpp
+        util/ryMath.cpp
+        util/ryMath.hpp)
 
 target_link_libraries(MortalKombatR ${ALL_LIBRARIES})
