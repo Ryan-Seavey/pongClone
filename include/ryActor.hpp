@@ -33,25 +33,29 @@ public:
     void computeWorldTransform();
 
     State getState() const{ return myState; }
-    ryvec2 getPos() const { return position; }
-    ryvec2& getPos() { return position; }
-    float getScale() const { return scale; }
-    void setScale(float n) { scale = n; }
-    float getRotation() const { return radRotation; }
-    float getRotationDeg() const { return radRotation toDeg; }
-
+    Vector3 getForward() const { return Vector3::Transform(Vector3::UnitX, rotation_); }
+//    ryvec2 getPos() const { return position; }
+//    ryvec2& getPos() { return position; }
+//    float getScale() const { return scale; }
+//    void setScale(float n) { scale = n; }
+    Quaternion getRotation() const { return rotation_; }
+    Quaternion & getRotation() { return rotation_; }
 private:
     State myState{Active};
 
-    ryvec2 position;
-    float scale{};
-    float radRotation{};
+    //float radRotation{};
+    //ryvec2 position;
 
     Game * boss;
     std::vector<std::shared_ptr<proletariat>> components;
 
     bool recomputeWorldTransformNeeded_;
     Matrix4 worldTransform_;
+
+    Vector3 position_;
+    Quaternion rotation_;
+    float scale_{};
+    float angularSpeed_;
 };
 
 

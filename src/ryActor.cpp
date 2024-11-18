@@ -5,6 +5,7 @@
 #include <algorithm>
 #include "../include/ryActor.hpp"
 #include "../components/proletariat.hpp"
+#include "../include/Game.hpp"
 
 void ryActor::update(float dT) {
     if(myState == Dead) return;
@@ -40,9 +41,8 @@ void ryActor::removeComponent(const std::shared_ptr<proletariat>& youAreFired) {
 void ryActor::computeWorldTransform() {
     if (not recomputeWorldTransformNeeded_) return;
     recomputeWorldTransformNeeded_ = false;
-    worldTransform_ = Matrix4::CreateScale(scale);
-    worldTransform_ = Matrix4::CreateRotationZ(radRotation);
-    worldTransform_ = Matrix4::CreateTranslation(
-            Vector3{position.x, position.y, 0.0f}
-            );
+    worldTransform_ = Matrix4::CreateScale(scale_);
+    worldTransform_ = Matrix4::CreateFromQuaternion(rotation_);
+    worldTransform_ = Matrix4::CreateTranslation(position_);
+
 }
