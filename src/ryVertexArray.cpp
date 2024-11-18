@@ -39,7 +39,7 @@ ryVertexArray::ryVertexArray(const float *verts, unsigned int numVerts, const un
             3, //number of components
             GL_FLOAT, //type thereof
             GL_FALSE, //(integral types?)
-            sizeof(float) * 3, //stride (size of each vertex)
+            sizeof(float) * 8, //stride (size of each vertex)
             nullptr //offset from start of vertex
             );
     glEnableVertexAttribArray(1);
@@ -48,9 +48,18 @@ ryVertexArray::ryVertexArray(const float *verts, unsigned int numVerts, const un
             2, //number of components
             GL_FLOAT, //type thereof
             GL_FALSE, //(integral types?)
-            sizeof(float) * 5, //stride (size of each vertex)
+            sizeof(float) * 8, //stride (size of each vertex)
             (void *) (sizeof(float) * 3) //offset from start of vertex
     );
+    glEnableVertexAttribArray(2);
+    glVertexAttribPointer(
+            2,
+            2,
+            GL_FLOAT,
+            GL_FALSE,
+            8 * sizeof(float),
+            (void*)(sizeof(float *) * 6)
+            );
 }
 
 ryVertexArray::~ryVertexArray() {
