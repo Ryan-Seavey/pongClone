@@ -84,8 +84,8 @@ void Game::SDLmaker3000() noexcept {
 
 void Game::GameMaker4000() noexcept {
 
-    sp<ryActor> temp = std::make_shared<ryActor>(this);
-    temp->getPos() = {WINDOW_W/2.f, WINDOW_H/2.f};
+    // sp<ryActor> temp = std::make_shared<ryActor>(this);
+    // temp->getPos() = {WINDOW_W/2.f, WINDOW_H/2.f};
 
 //    auto bg = std::make_shared<bourgeoisieBackground>(temp.get());
 //    bg->setScreenSize({static_cast<float>(WINDOW_W),static_cast<float>(WINDOW_H)});
@@ -105,10 +105,11 @@ void Game::GameMaker4000() noexcept {
 //    temp->addComponent(bg);
 //    AddActor(std::move(temp));
 
-    rocket = std::make_shared<ship>(this);
-    rocket->getPos() = {200.f, 384.f};
-    rocket->setScale(1.5f);
-    AddActor(std::move(rocket));
+//   rocket = std::make_shared<ship>(this);
+//   rocket->getPos() = {200.f, 384.f};
+//   rocket->setScale(1.5f);
+//   AddActor(std::move(rocket));
+
     initializationSuccessful = true;
 }
 
